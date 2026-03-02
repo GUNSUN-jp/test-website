@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>スキャン＆データ化 緊急対応 | プランニングマーケット</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #28b8bc;
+      --primary-dark: #1a9296;
+      --primary-glow: rgba(40,184,188,0.35);
+      --accent: #ff5c2e;
+      --text: #0d1f2d;
+      --text-light: #334155;
+      --muted: #64748b;
+      --bg: #f0f9fa;
+      --bg-dark: #040f10;
+      --card-bg: #ffffff;
+      --border: #d1e9ea;
+      --radius: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── フェードイン ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── ヘッダー ── */
+    header {
+      background: rgba(4,15,16,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(40,184,188,0.18);
+      padding: 14px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 14px; }
+
+    .header-logo { height: 38px; width: auto; object-fit: contain; }
+
+    .header-company {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .header-company span {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.06em;
+    }
+
+    .header-tel { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-align: right; }
+
+    .header-tel a {
+      display: block;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── ヒーロー ── */
+    .hero {
+      background: var(--bg-dark);
+      color: #fff;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ドットグリッド背景 */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(40,184,188,0.18) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    /* グロー光源 */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -100px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(40,184,188,0.22) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--accent), #ff8a50);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 5px 18px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      box-shadow: 0 0 24px rgba(255,92,46,0.4);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #28b8bc, #7ef0f2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+    .btn-hero {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), #5de0e3);
+      color: #031516;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 15px 36px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 0 32px var(--primary-glow), 0 4px 16px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 48px var(--primary-glow), 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .hero-tel-link { color: rgba(255,255,255,0.6); font-size: 0.82rem; text-decoration: none; }
+
+    .hero-tel-link strong {
+      display: block;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── ヒーローイラスト ── */
+    .hero-image-wrap { display: flex; justify-content: center; align-items: center; }
+
+    .hero-svg {
+      width: 100%;
+      max-width: 480px;
+      filter: drop-shadow(0 0 40px rgba(40,184,188,0.3)) drop-shadow(0 20px 48px rgba(0,0,0,0.4));
+    }
+
+    /* ── セクション共通 ── */
+    section { padding: 96px 24px; }
+
+    .section-inner { max-width: 920px; margin: 0 auto; }
+
+    .section-header { margin-bottom: 52px; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    /* ── サービスカード ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s;
+      box-shadow: 0 2px 16px rgba(40,184,188,0.06);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      padding: 1px;
+      background: linear-gradient(135deg, transparent 40%, rgba(40,184,188,0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(40,184,188,0.15);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(40,184,188,0.12), rgba(40,184,188,0.22));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── 緊急アピール ── */
+    .appeal {
+      background: var(--bg-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .appeal::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(40,184,188,0.1) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .appeal::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(255,92,46,0.18) 0%, transparent 70%);
+    }
+
+    .appeal-box {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255,92,46,0.35);
+      border-radius: var(--radius);
+      padding: 56px 48px;
+      text-align: center;
+      background: rgba(255,92,46,0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .appeal-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), #ff8a50);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(255,92,46,0.5);
+    }
+
+    .appeal-box h2 {
+      font-size: clamp(1.5rem, 3.2vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.4;
+      color: #fff;
+    }
+
+    .appeal-box p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.8;
+    }
+
+    .btn-appeal {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), #ff8a50);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px 40px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 0 32px rgba(255,92,46,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-appeal:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 48px rgba(255,92,46,0.6);
+    }
+
+    /* ── 実績 ── */
+    .stats {
+      background: linear-gradient(160deg, #031516 0%, #072b2c 50%, #0d4a4c 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(40,184,188,0.12) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .stats-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+    }
+
+    .stat-item {
+      padding: 24px 32px;
+      text-align: center;
+      border-right: 1px solid rgba(40,184,188,0.15);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff 30%, #7ef0f2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-num sup { font-size: 0.48em; vertical-align: super; }
+
+    .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
+
+    /* ── フォーム ── */
+    .form-section { background: var(--bg); }
+
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px 44px;
+      box-shadow: 0 8px 40px rgba(40,184,188,0.1);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: var(--text-light);
+    }
+
+    label .required {
+      color: var(--accent);
+      margin-left: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #f8fefe;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(40,184,188,0.14);
+    }
+
+    textarea { min-height: 130px; resize: vertical; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary), #3dd8dc);
+      color: #031516;
+      font-size: 1.02rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 20px rgba(40,184,188,0.3);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(40,184,188,0.45);
+    }
+
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .form-note { font-size: 0.74rem; color: var(--muted); text-align: center; margin-top: 14px; }
+
+    /* ── 確認画面 ── */
+    .confirm-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .confirm-subtitle { font-size: 0.83rem; color: var(--muted); margin-bottom: 22px; }
+
+    .confirm-table {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .confirm-table div {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .confirm-table div:last-child { border-bottom: none; }
+
+    .confirm-table dt {
+      background: #f0fafa;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-right: 1px solid var(--border);
+    }
+
+    .confirm-table dd {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text);
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+
+    .confirm-actions { display: flex; gap: 12px; }
+
+    .btn-back {
+      flex: 1;
+      padding: 14px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.93rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-back:hover { background: var(--bg); border-color: #aac8c9; }
+
+    .confirm-actions .btn-submit { flex: 2; margin-top: 0; }
+
+    /* ── サンクス ── */
+    .thanks {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(135deg, #f0fdf8, #e6fafa);
+      border: 1.5px solid #6ee7b7;
+      border-radius: var(--radius);
+    }
+
+    .thanks h3 { font-size: 1.2rem; font-weight: 700; color: #059669; margin-bottom: 10px; }
+    .thanks p { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── フッター ── */
+    footer {
+      background: #020c0d;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(40,184,188,0.12);
+    }
+
+    .footer-logo {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.5;
+      margin-bottom: 12px;
+    }
+
+    footer .footer-company { font-weight: 700; color: rgba(255,255,255,0.8); font-size: 0.95rem; margin-bottom: 6px; }
+    footer a { color: var(--primary); text-decoration: none; opacity: 0.85; }
+
+    /* ── レスポンシブ ── */
+    @media (max-width: 768px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 52px 20px 44px;
+        gap: 40px;
+      }
+
+      .hero-image-wrap { order: -1; }
+      .hero { min-height: auto; }
+
+      .appeal-box { padding: 36px 24px; }
+      .form-card { padding: 32px 20px; }
+
+      section { padding: 64px 16px; }
+
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(40,184,188,0.15); }
+      .stat-item:last-child { border-bottom: none; }
+
+      .header-company span { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 12px 16px; }
+      .header-logo { height: 30px; }
+      .header-tel a { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-left">
+      <img src="./sos-logo.png" alt="SOS" class="header-logo"
+           onerror="this.style.display='none'" />
+      <div class="header-company">
+        プランニングマーケット
+        <span>株式会社プランニングマーケット</span>
+      </div>
+    </div>
+    <div class="header-tel">
+      平日 9:00〜18:00<br>
+      <a href="tel:0337693627">03-3769-3627</a>
+    </div>
+  </header>
+
+  <!-- ヒーロー -->
+  <div class="hero">
+    <div class="hero-inner">
+      <!-- テキスト -->
+      <div class="hero-text fade-in">
+        <div class="hero-badge">⚡ 緊急対応OK</div>
+        <h1>もう間に合わないと思った<br><em>スキャン＆データ化</em><br>どうにかします。</h1>
+        <p class="hero-sub">
+          設備とノウハウで、急ぎの紙デジタル化に全力でお応えします。<br>
+          諦める前に、まずはご相談ください。
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn-hero">今すぐ無料で相談する</a>
+          <a href="tel:0337693627" class="hero-tel-link">
+            <strong>03-3769-3627</strong>
+            平日 9:00〜18:00
+          </a>
+        </div>
+      </div>
+
+      <!-- SVGイラスト -->
+      <div class="hero-image-wrap fade-in">
+        <svg viewBox="0 0 480 380" xmlns="http://www.w3.org/2000/svg" class="hero-svg" aria-label="スキャン＆デジタル化のイラスト">
+          <defs>
+            <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+              <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="rgba(0,0,0,0.25)"/>
+            </filter>
+            <linearGradient id="docGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#e8f8f8"/>
+            </linearGradient>
+            <linearGradient id="scannerGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a9296"/>
+              <stop offset="100%" stop-color="#073f40"/>
+            </linearGradient>
+            <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0e5457"/>
+              <stop offset="100%" stop-color="#073f40"/>
+            </linearGradient>
+            <clipPath id="scannerClip">
+              <rect x="120" y="155" width="240" height="90" rx="8"/>
+            </clipPath>
+          </defs>
+
+          <!-- 背景の光彩 -->
+          <ellipse cx="240" cy="200" rx="190" ry="150" fill="rgba(40,184,188,0.08)"/>
+
+          <!-- ===== 紙の束（左） ===== -->
+          <!-- 3枚目（後ろ） -->
+          <rect x="48" y="80" width="130" height="168" rx="6" fill="#c8eeef" filter="url(#shadow)"/>
+          <!-- 2枚目 -->
+          <rect x="42" y="72" width="130" height="168" rx="6" fill="#ddf4f5"/>
+          <!-- 1枚目（前面） -->
+          <rect x="36" y="64" width="130" height="168" rx="6" fill="url(#docGrad)" filter="url(#shadow)"/>
+          <!-- 罫線 -->
+          <line x1="56" y1="100" x2="146" y2="100" stroke="#28b8bc" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          <line x1="56" y1="116" x2="146" y2="116" stroke="#28b8bc" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+          <line x1="56" y1="132" x2="120" y2="132" stroke="#28b8bc" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+          <line x1="56" y1="148" x2="136" y2="148" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <line x1="56" y1="163" x2="100" y2="163" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <!-- 書類アイコン表現 -->
+          <rect x="56" y="176" width="26" height="32" rx="3" fill="#e0f8f8" stroke="#28b8bc" stroke-width="1.5"/>
+          <line x1="62" y1="185" x2="76" y2="185" stroke="#28b8bc" stroke-width="1.2" opacity="0.6"/>
+          <line x1="62" y1="192" x2="76" y2="192" stroke="#28b8bc" stroke-width="1.2" opacity="0.6"/>
+          <line x1="62" y1="199" x2="72" y2="199" stroke="#28b8bc" stroke-width="1.2" opacity="0.6"/>
+          <!-- 枚数ラベル -->
+          <rect x="120" y="210" width="46" height="20" rx="10" fill="#28b8bc"/>
+          <text x="143" y="224" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif" font-weight="700">大量対応</text>
+
+          <!-- ===== スキャナー本体（中央） ===== -->
+          <rect x="118" y="153" width="244" height="94" rx="12" fill="url(#scannerGrad)" filter="url(#shadow)"/>
+          <!-- 用紙投入口スリット -->
+          <rect x="130" y="170" width="220" height="12" rx="6" fill="rgba(0,0,0,0.35)"/>
+          <!-- スキャンライト -->
+          <rect x="130" y="170" width="220" height="12" rx="6" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <!-- ローラー表現 -->
+          <circle cx="148" cy="176" r="4" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="332" cy="176" r="4" fill="rgba(255,255,255,0.2)"/>
+          <!-- ボタン類 -->
+          <circle cx="312" cy="215" r="7" fill="#28b8bc" opacity="0.9"/>
+          <circle cx="332" cy="215" r="7" fill="rgba(255,255,255,0.15)"/>
+          <circle cx="352" cy="215" r="5" fill="#fde68a" opacity="0.8"/>
+          <!-- ブランドロゴ風 -->
+          <text x="160" y="221" font-size="11" fill="rgba(255,255,255,0.5)" font-family="sans-serif" font-weight="600" letter-spacing="1">SCAN PRO</text>
+
+          <!-- スキャン光ライン（アニメーション） -->
+          <rect x="130" y="157" width="4" height="86" rx="2" fill="#a0f0f2" opacity="0.85">
+            <animate attributeName="x" from="130" to="346" dur="2.2s" repeatCount="indefinite" ease="linear"/>
+            <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.05;0.92;1" dur="2.2s" repeatCount="indefinite"/>
+          </rect>
+          <!-- スキャン光のグロー -->
+          <rect x="128" y="155" width="8" height="90" rx="4" fill="#28b8bc" opacity="0.3">
+            <animate attributeName="x" from="128" to="344" dur="2.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;0.3;0.3;0" keyTimes="0;0.05;0.92;1" dur="2.2s" repeatCount="indefinite"/>
+          </rect>
+
+          <!-- ===== デジタルデータ（右） ===== -->
+          <!-- モニター -->
+          <rect x="302" y="56" width="150" height="108" rx="10" fill="url(#screenGrad)" filter="url(#shadow)"/>
+          <rect x="302" y="56" width="150" height="108" rx="10" fill="none" stroke="rgba(40,184,188,0.6)" stroke-width="1.5"/>
+          <!-- スタンド -->
+          <rect x="368" y="164" width="8" height="22" rx="2" fill="#1a9296"/>
+          <rect x="352" y="184" width="40" height="6" rx="3" fill="#1a9296"/>
+          <!-- スクリーン内コンテンツ -->
+          <!-- ファイルアイコン -->
+          <rect x="318" y="70" width="28" height="34" rx="3" fill="rgba(40,184,188,0.2)" stroke="#28b8bc" stroke-width="1.5"/>
+          <path d="M336 70 L344 78 L336 78 Z" fill="#28b8bc" opacity="0.7"/>
+          <line x1="322" y1="84" x2="342" y2="84" stroke="#28b8bc" stroke-width="1.2" opacity="0.6"/>
+          <line x1="322" y1="90" x2="342" y2="90" stroke="#28b8bc" stroke-width="1.2" opacity="0.6"/>
+          <line x1="322" y1="96" x2="336" y2="96" stroke="#28b8bc" stroke-width="1.2" opacity="0.6"/>
+          <!-- グラフ棒 -->
+          <rect x="360" y="112" width="10" height="28" rx="2" fill="#28b8bc" opacity="0.8"/>
+          <rect x="374" y="100" width="10" height="40" rx="2" fill="#fde68a" opacity="0.8"/>
+          <rect x="388" y="106" width="10" height="34" rx="2" fill="#28b8bc" opacity="0.6"/>
+          <rect x="402" y="92" width="10" height="48" rx="2" fill="#28b8bc" opacity="0.9"/>
+          <!-- データ行 -->
+          <rect x="316" y="118" width="36" height="4" rx="2" fill="rgba(255,255,255,0.3)"/>
+          <rect x="316" y="126" width="28" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+          <rect x="316" y="134" width="32" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+          <!-- 完了チェック -->
+          <circle cx="432" cy="74" r="12" fill="#28b8bc"/>
+          <polyline points="426,74 430,79 438,69" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+          <!-- ===== 変換矢印（中央→右へ） ===== -->
+          <g opacity="0.9">
+            <path d="M268 190 Q285 190 295 145" stroke="#a0f0f2" stroke-width="2.5" fill="none" stroke-dasharray="6,4" stroke-linecap="round">
+              <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1s" repeatCount="indefinite"/>
+            </path>
+            <polygon points="292,136 299,149 285,147" fill="#a0f0f2"/>
+          </g>
+
+          <!-- ===== 浮遊するデータパーティクル ===== -->
+          <!-- パーティクル1 -->
+          <circle cx="280" cy="120" r="4" fill="#28b8bc" opacity="0.7">
+            <animate attributeName="cy" values="120;108;120" dur="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.7;1;0.7" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <!-- パーティクル2 -->
+          <circle cx="260" cy="100" r="3" fill="#fde68a" opacity="0.6">
+            <animate attributeName="cy" values="100;88;100" dur="1.9s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0.9;0.6" dur="1.9s" repeatCount="indefinite"/>
+          </circle>
+          <!-- パーティクル3 -->
+          <circle cx="298" cy="95" r="2.5" fill="#a0f0f2" opacity="0.8">
+            <animate attributeName="cy" values="95;82;95" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <!-- ビット文字 -->
+          <text x="250" y="88" font-size="10" fill="rgba(160,240,242,0.6)" font-family="monospace">01</text>
+          <text x="270" y="72" font-size="9" fill="rgba(253,230,138,0.5)" font-family="monospace">10</text>
+          <text x="292" y="80" font-size="10" fill="rgba(160,240,242,0.5)" font-family="monospace">11</text>
+
+          <!-- ===== 左から右への流れ矢印 ===== -->
+          <g opacity="0.7">
+            <path d="M170 200 L200 200" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" stroke-dasharray="5,4">
+              <animate attributeName="stroke-dashoffset" from="0" to="-18" dur="0.8s" repeatCount="indefinite"/>
+            </path>
+          </g>
+
+          <!-- ===== 下部ラベル ===== -->
+          <rect x="90" y="300" width="80" height="26" rx="13" fill="rgba(40,184,188,0.2)" stroke="#28b8bc" stroke-width="1.2"/>
+          <text x="130" y="317" text-anchor="middle" font-size="11" fill="#a0f0f2" font-family="sans-serif" font-weight="600">紙の書類</text>
+
+          <rect x="290" y="300" width="100" height="26" rx="13" fill="rgba(40,184,188,0.2)" stroke="#28b8bc" stroke-width="1.2"/>
+          <text x="340" y="317" text-anchor="middle" font-size="11" fill="#a0f0f2" font-family="sans-serif" font-weight="600">デジタルデータ</text>
+
+          <!-- 中央ラベル -->
+          <rect x="186" y="262" width="108" height="26" rx="13" fill="#28b8bc" opacity="0.9"/>
+          <text x="240" y="279" text-anchor="middle" font-size="11" fill="white" font-family="sans-serif" font-weight="700">高精度スキャン</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- サービス内容 -->
+  <section>
+    <div class="section-inner">
+      <div class="section-header fade-in">
+        <div class="section-label">Service</div>
+        <div class="section-title">スキャン＆データ化、<br>すべてお任せください</div>
+      </div>
+      <div class="card-grid">
+        <div class="card fade-in">
+          <div class="card-icon-wrap">📄</div>
+          <h3>大量スキャン対応</h3>
+          <p>書類・帳票・図面など、大量の紙をスピーディーかつ正確にデジタル化します。</p>
+        </div>
+        <div class="card fade-in">
+          <div class="card-icon-wrap">⌨️</div>
+          <h3>データ入力・変換</h3>
+          <p>名刺・手書き原稿・アンケートなど、各種フォーマットへのデータ化に対応。</p>
+        </div>
+        <div class="card fade-in">
+          <div class="card-icon-wrap">🔒</div>
+          <h3>高水準のセキュリティ</h3>
+          <p>厳格な情報管理体制のもと、機密書類も安心してお預けいただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 緊急アピール -->
+  <section class="appeal">
+    <div class="section-inner">
+      <div class="appeal-box fade-in">
+        <div class="appeal-tag">緊急対応</div>
+        <h2>「今週中に終わらせたい」<br>そんな依頼、大歓迎です。</h2>
+        <p>約1,000名のデータ入力スタッフと大型スキャン設備で、短納期・大量案件にもスピード対応。諦める前に、まずご連絡ください。</p>
+        <a href="#contact" class="btn-appeal">無料でお問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 実績 -->
+  <section class="stats">
+    <div class="section-inner">
+      <div class="stats-grid">
+        <div class="stat-item fade-in">
+          <div class="stat-num">1,500万<sup>枚超</sup></div>
+          <div class="stat-label">累計スキャン処理枚数</div>
+        </div>
+        <div class="stat-item fade-in">
+          <div class="stat-num">150万<sup>件超</sup></div>
+          <div class="stat-label">年間名刺データ入力</div>
+        </div>
+        <div class="stat-item fade-in">
+          <div class="stat-num">24<sup>時間</sup></div>
+          <div class="stat-label">問い合わせ受付中</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 問い合わせフォーム -->
+  <section class="form-section" id="contact">
+    <div class="section-inner">
+      <div class="section-header fade-in" style="text-align:center">
+        <div class="section-label">Contact</div>
+        <div class="section-title" style="margin-bottom:8px">まずはお問い合わせください</div>
+        <p style="color:var(--muted);font-size:0.95rem">24時間受付・翌営業日以内に折り返しご連絡します</p>
+      </div>
+      <div class="form-card fade-in">
+
+        <!-- STEP 1: 入力フォーム -->
+        <form id="contactForm">
+          <div class="form-group">
+            <label>お名前<span class="required">必須</span></label>
+            <input type="text" name="name" placeholder="山田 太郎" required />
+          </div>
+          <div class="form-group">
+            <label>会社名</label>
+            <input type="text" name="company" placeholder="株式会社〇〇" />
+          </div>
+          <div class="form-group">
+            <label>メールアドレス<span class="required">必須</span></label>
+            <input type="email" name="email" placeholder="example@company.co.jp" required />
+          </div>
+          <div class="form-group">
+            <label>電話番号</label>
+            <input type="tel" name="tel" placeholder="03-XXXX-XXXX" />
+          </div>
+          <div class="form-group">
+            <label>ご依頼内容<span class="required">必須</span></label>
+            <select name="type" required>
+              <option value="">選択してください</option>
+              <option value="スキャン（紙→デジタル化）">スキャン（紙→デジタル化）</option>
+              <option value="データ入力・変換">データ入力・変換</option>
+              <option value="緊急対応のご相談">緊急対応のご相談</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>お問い合わせ内容<span class="required">必須</span></label>
+            <textarea name="message" placeholder="依頼したい内容・枚数・納期など、お気軽にご記入ください" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">内容を確認する →</button>
+          <p class="form-note">送信いただいた情報は、お問い合わせへの返答にのみ使用します。</p>
+        </form>
+
+        <!-- STEP 2: 確認画面 -->
+        <div id="confirmScreen" style="display:none">
+          <h3 class="confirm-title">送信内容のご確認</h3>
+          <p class="confirm-subtitle">以下の内容でよろしければ「送信する」を押してください。</p>
+          <dl class="confirm-table" id="confirmTable"></dl>
+          <div class="confirm-actions">
+            <button class="btn-back" id="btnBack">← 修正する</button>
+            <button class="btn-submit" id="btnSend">この内容で送信する</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: 完了画面 -->
+        <div class="thanks" id="thanks">
+          <h3>お問い合わせを受け付けました。</h3>
+          <p>webは24時間受付。担当者より折り返しご連絡します。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <img src="./sos-logo.png" alt="SOS" class="footer-logo"
+         onerror="this.style.display='none'" />
+    <div class="footer-company">プランニングマーケット（株式会社プランニングマーケット）</div>
+    〒108-0023 東京都港区芝浦4-9-18 グランドパレス田町1F<br>
+    TEL: <a href="tel:0337693627">03-3769-3627</a>　営業時間: 平日 9:00〜18:00<br><br>
+    &copy; 2026 Planning Market Inc. All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    // フェードイン（スタッガー）
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // フォーム処理
+    const form          = document.getElementById('contactForm');
+    const confirmScreen = document.getElementById('confirmScreen');
+    const confirmTable  = document.getElementById('confirmTable');
+    const btnBack       = document.getElementById('btnBack');
+    const btnSend       = document.getElementById('btnSend');
+    const thanks        = document.getElementById('thanks');
+
+    const labels = {
+      name:    'お名前',
+      company: '会社名',
+      email:   'メールアドレス',
+      tel:     '電話番号',
+      type:    'ご依頼内容',
+      message: 'お問い合わせ内容'
+    };
+
+    // STEP1 → STEP2: 確認画面へ
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this));
+
+      // 確認テーブルを生成
+      confirmTable.innerHTML = Object.entries(labels)
+        .filter(([k]) => data[k])
+        .map(([k, label]) => `
+          <div>
+            <dt>${label}</dt>
+            <dd>${data[k].replace(/</g, '&lt;')}</dd>
+          </div>
+        `).join('');
+
+      form.style.display = 'none';
+      confirmScreen.style.display = 'block';
+      confirmScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // STEP2 → STEP1: 修正する
+    btnBack.addEventListener('click', function() {
+      confirmScreen.style.display = 'none';
+      form.style.display = 'block';
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // ── EmailJS 設定 ── ここに取得した値を入れる
+    const EMAILJS_PUBLIC_KEY  = 'XZ-RG6Hy9YirW4EPO';   // Account > General > Public Key
+    const EMAILJS_SERVICE_ID  = 'service_ed0cno9';   // Email Services のサービスID
+    const EMAILJS_TEMPLATE_ID = 'template_dag00au';  // Email Templates のテンプレートID
+
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    // STEP2 → STEP3: EmailJS で送信
+    btnSend.addEventListener('click', async function() {
+      const data = Object.fromEntries(new FormData(form));
+
+      btnSend.disabled = true;
+      btnSend.textContent = '送信中...';
+
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          from_name:    data.name    || '',
+          company:      data.company || '（未入力）',
+          from_email:   data.email   || '',
+          tel:          data.tel     || '（未入力）',
+          inquiry_type: data.type    || '',
+          message:      data.message || '',
+          to_email:     'katpgto@gmail.com'
+        });
+
+        confirmScreen.style.display = 'none';
+        thanks.style.display = 'block';
+        thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      } catch (err) {
+        console.error('EmailJS error:', err);
+        btnSend.disabled = false;
+        btnSend.textContent = 'この内容で送信する';
+        const detail = err?.text || err?.message || JSON.stringify(err);
+        alert('送信エラー: ' + detail);
+      }
+    });
+  </script>
+
+</body>
+</html>
